@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Floating Particles -->
+    <div class="particles" aria-hidden="true">
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+    </div>
+
+    <div class="page-wrapper">
+        <!-- LEFT: Anime Character Panel -->
+        <aside class="character-panel">
+            <img src="anime-character.png" alt="Anime Character" class="character-img">
+            <div class="character-fade"></div>
+        </aside>
+
+        <!-- RIGHT: Bio Content -->
+        <main class="bio-panel">
+            <div class="bio-scroll">
+                <!-- Profile -->
+                <section class="profile">
+                    <div class="avatar-ring">
+                        <img src="avatar.png" alt="Avatar" class="avatar-img">
+                    </div>
+                    <h1 class="name">Nguyễn Lê Anh Minh</h1>
+                    <p class="tagline">unknown.pockPock </p>
+                    <p class="bio-text">Helo chào mừng các bạn đến với trải nghiệm ...</p>
+                </section>
+
+                <!-- Social Links -->
+                <section class="links">
+                    <a href="https://github.com/LazyBoyM" target="_blank" class="link-card" style="--delay: 0">
+                        <div class="link-icon"><i class="ph ph-github-logo"></i></div>
+                        <div class="link-info">
+                            <span class="link-name">GitHub</span>
+                        </div>
+                        <i class="ph ph-arrow-up-right link-arrow"></i>
+                    </a>
+                    <a href="https://x.com/LittleBoyZ_z" target="_blank" class="link-card" style="--delay: 2">
+                        <div class="link-icon"><i class="ph ph-twitter-logo"></i></div>
+                        <div class="link-info">
+                            <span class="link-name">X</span>
+                        </div>
+                        <i class="ph ph-arrow-up-right link-arrow"></i>
+                    </a>
+                    <a href="https://www.facebook.com/anhmiinh2603.i" target="_blank" class="link-card"
+                        style="--delay: 4">
+                        <div class="link-icon"><i class="ph ph-facebook-logo"></i></div>
+                        <div class="link-info">
+                            <span class="link-name">Facebook</span>
+                        </div>
+                        <i class="ph ph-arrow-up-right link-arrow"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@unknown.pockpock" target="_blank" class="link-card"
+                        style="--delay: 6">
+                        <div class="link-icon"><i class="ph ph-tiktok-logo"></i></div>
+                        <div class="link-info">
+                            <span class="link-name">TikTok</span>
+                        </div>
+                        <i class="ph ph-arrow-up-right link-arrow"></i>
+                    </a>
+                </section>
+
+                <!-- Details -->
+                <section class="details">
+                    <details class="detail-card">
+                        <summary>
+                            <div class="detail-left">
+                                <i class="ph ph-briefcase"></i>
+                                <span>Kinh nghiệm </span>
+                            </div>
+                            <i class="ph ph-caret-down detail-chevron"></i>
+                        </summary>
+                        <div class="detail-content">
+                            <div class="timeline-item">
+                                <span class="timeline-date">2005 — Nay</span>
+                                <span class="timeline-role">11 Ấn Cao Thủ - Mác Chiến Thần LQM</span>
+                                <span class="timeline-role">15 Mùa Huyền Thoại - 2 Lần Thách Đấu PHIPHAI</span>
+                                <span class="timeline-role">Đã phá đảo game diamon rush n+1 lần</span>
+                                <span class="timeline-role">... nào nghĩ ra kể tiếp -.-</span>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="detail-card">
+                        <summary>
+                            <div class="detail-left">
+                                <i class="ph ph-code"></i>
+                                <span>Kỹ năng</span>
+                            </div>
+                            <i class="ph ph-caret-down detail-chevron"></i>
+                        </summary>
+                        <div class="detail-content">
+                            <div class="skill-tags">
+                                <span class="skill-tag">Bán 3 Đồ Khi Giao Tranh</span>
+                                <span class="skill-tag">Aura Farming</span>
+                                <span class="skill-tag">Bắn Shotgun Quy Tắc số Lẻ</span>
+                                <span class="skill-tag">Di Chuyển Viền Bo</span>
+                                <span class="skill-tag">Ngày ỉa 3 lần</span>
+                            </div>
+                        </div>
+                    </details>
+                </section>
+
+                <!-- Donate Card -->
+                <section class="donate-section" id="donate-section">
+                    <div class="donate-card">
+                        <div class="donate-header">
+                            <div class="donate-icon-wrap">
+                                <i class="ph ph-heart"></i>
+                            </div>
+                            <div>
+                                <h2 class="donate-title">Donate</h2>
+                                <p class="donate-subtitle">Ủng hộ mình tại đây nhé 💜</p>
+                            </div>
+                        </div>
+                        <div class="donate-body">
+                            <div class="donate-row">
+                                <span class="donate-label">Ngân hàng</span>
+                                <span class="donate-value">TechComBank</span>
+                            </div>
+                            <div class="donate-row">
+                                <span class="donate-label">Chủ tài khoản</span>
+                                <span class="donate-value">NGUYEN LE ANH MINH</span>
+                            </div>
+                            <div class="donate-row donate-row-copy">
+                                <div>
+                                    <span class="donate-label">Số tài khoản</span>
+                                    <span class="donate-account" id="bank-account">19073224942018</span>
+                                </div>
+                                <button class="copy-btn" id="copy-bank-btn" aria-label="Copy">
+                                    <i class="ph ph-copy"></i>
+                                    <span class="copy-btn-text">Copy</span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Copy success toast -->
+                        <div class="copy-toast" id="copy-toast">
+                            <i class="ph ph-check-circle"></i>
+                            <span>copied</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Footer -->
+                <footer class="footer">
+                    <p>unknown.pockPock © 2026</p>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+        <i class="ph ph-moon"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
