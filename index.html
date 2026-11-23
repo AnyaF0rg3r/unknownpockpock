@@ -4,173 +4,310 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Bio</title>
+    <title>Anh Minh</title>
+    <meta name="description" content="AnyaF0rg3r • Nguyễn Lê Anh Minh">
+    <link rel="icon" type="image/png" href="avatar.png">
+
+    <!-- Fonts: Outfit (Display & Numbers) + Plus Jakarta Sans (Body) + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <!-- Floating Particles -->
-    <div class="particles" aria-hidden="true">
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
+    <!-- Background Liquid Mesh Canvas & Blobs -->
+    <div class="mesh-background" aria-hidden="true">
+        <div class="liquid-orb orb-1"></div>
+        <div class="liquid-orb orb-2"></div>
+        <div class="liquid-orb orb-3"></div>
+        <div class="mesh-grid-overlay"></div>
     </div>
 
-    <div class="page-wrapper">
-        <!-- LEFT: Anime Character Panel -->
-        <aside class="character-panel">
-            <img src="anime-character.png" alt="Anime Character" class="character-img">
-            <div class="character-fade"></div>
+    <!-- Ambient Sparkle Canvas -->
+    <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+    <div class="app-shell">
+        <!-- LEFT: Anya Cinematic Visual Portal (Autonomous Ken Burns & Atmospheric Backdrop on Mobile) -->
+        <aside class="hero-character-portal" id="character-portal">
+            <div class="portal-frame" id="portal-frame">
+                <!-- Autonomous Visual Slider (Continuous Ken Burns & Cross-Dissolve) -->
+                <div class="visual-slider" id="visual-slider">
+                    <div class="visual-slide active" data-index="0">
+                        <img src="anya-character.png" alt="Anya Starlight" class="portal-img">
+                        <div class="slide-aura aura-starlight"></div>
+                    </div>
+                    <div class="visual-slide" data-index="1">
+                        <img src="anya-spy.png" alt="Anya Secret Agent" class="portal-img">
+                        <div class="slide-aura aura-spy"></div>
+                    </div>
+                    <div class="visual-slide" data-index="2">
+                        <img src="anya-esper.png" alt="Anya Esper Awakening" class="portal-img">
+                        <div class="slide-aura aura-esper"></div>
+                    </div>
+                </div>
+
+                <!-- Telepathic Pulse Radar Rings -->
+                <div class="telepathic-radar-rings" aria-hidden="true">
+                    <div class="radar-ring ring-1"></div>
+                    <div class="radar-ring ring-2"></div>
+                    <div class="radar-ring ring-3"></div>
+                </div>
+
+                <!-- HUD Holographic Reticle Brackets -->
+                <div class="hud-reticle top-left"></div>
+                <div class="hud-reticle top-right"></div>
+                <div class="hud-reticle bottom-left"></div>
+                <div class="hud-reticle bottom-right"></div>
+
+                <!-- Continuous Holographic Scanlines & Laser Sweep -->
+                <div class="cyber-scanlines"></div>
+                <div class="scanline-laser continuous" id="scanline-laser"></div>
+
+                <!-- Autonomous Energy Flash Overlay -->
+                <div class="glitch-overlay" id="glitch-overlay"></div>
+
+                <!-- Floating Glass Shimmer Borders -->
+                <div class="portal-neon-border"></div>
+
+                <!-- Seamless Gradient Blending Masks -->
+                <div class="portal-gradient-hider"></div>
+            </div>
         </aside>
 
-        <!-- RIGHT: Bio Content -->
-        <main class="bio-panel">
-            <div class="bio-scroll">
-                <!-- Profile -->
-                <section class="profile">
-                    <div class="avatar-ring">
-                        <img src="avatar.png" alt="Avatar" class="avatar-img">
-                    </div>
-                    <h1 class="name">Nguyễn Lê Anh Minh</h1>
-                    <p class="tagline">unknown.pockPock </p>
-                    <p class="bio-text">Helo chào mừng các bạn đến với trải nghiệm ...</p>
-                </section>
+        <!-- RIGHT: Master Liquid Glass Bento Dashboard -->
+        <main class="dashboard-panel">
+            <!-- Sleek Minimal Header -->
+            <header class="dashboard-header">
+                <div class="header-brand">
+                    <span class="live-dot"></span>
+                    <span class="brand-title">AnyaF0rg3r</span>
+                </div>
+                <button id="theme-toggle" class="glass-icon-btn" aria-label="Toggle Theme" title="Sáng / Tối">
+                    <i class="ph ph-moon" id="theme-icon"></i>
+                </button>
+            </header>
 
-                <!-- Social Links -->
-                <section class="links">
-                    <a href="https://github.com/LazyBoyM" target="_blank" class="link-card" style="--delay: 0">
-                        <div class="link-icon"><i class="ph ph-github-logo"></i></div>
-                        <div class="link-info">
-                            <span class="link-name">GitHub</span>
-                        </div>
-                        <i class="ph ph-arrow-up-right link-arrow"></i>
-                    </a>
-                    <a href="https://x.com/LittleBoyZ_z" target="_blank" class="link-card" style="--delay: 2">
-                        <div class="link-icon"><i class="ph ph-twitter-logo"></i></div>
-                        <div class="link-info">
-                            <span class="link-name">X</span>
-                        </div>
-                        <i class="ph ph-arrow-up-right link-arrow"></i>
-                    </a>
-                    <a href="https://www.facebook.com/anhmiinh2603.i" target="_blank" class="link-card"
-                        style="--delay: 4">
-                        <div class="link-icon"><i class="ph ph-facebook-logo"></i></div>
-                        <div class="link-info">
-                            <span class="link-name">Facebook</span>
-                        </div>
-                        <i class="ph ph-arrow-up-right link-arrow"></i>
-                    </a>
-                    <a href="https://www.tiktok.com/@unknown.pockpock" target="_blank" class="link-card"
-                        style="--delay: 6">
-                        <div class="link-icon"><i class="ph ph-tiktok-logo"></i></div>
-                        <div class="link-info">
-                            <span class="link-name">TikTok</span>
-                        </div>
-                        <i class="ph ph-arrow-up-right link-arrow"></i>
-                    </a>
-                </section>
-
-                <!-- Details -->
-                <section class="details">
-                    <details class="detail-card">
-                        <summary>
-                            <div class="detail-left">
-                                <i class="ph ph-briefcase"></i>
-                                <span>Kinh nghiệm </span>
-                            </div>
-                            <i class="ph ph-caret-down detail-chevron"></i>
-                        </summary>
-                        <div class="detail-content">
-                            <div class="timeline-item">
-                                <span class="timeline-date">2005 — Nay</span>
-                                <span class="timeline-role">11 Ấn Cao Thủ - Mác Chiến Thần LQM</span>
-                                <span class="timeline-role">15 Mùa Huyền Thoại - 2 Lần Thách Đấu PHIPHAI</span>
-                                <span class="timeline-role">Đã phá đảo game diamon rush n+1 lần</span>
-                                <span class="timeline-role">... nào nghĩ ra kể tiếp -.-</span>
-                            </div>
-                        </div>
-                    </details>
-                    <details class="detail-card">
-                        <summary>
-                            <div class="detail-left">
-                                <i class="ph ph-code"></i>
-                                <span>Kỹ năng</span>
-                            </div>
-                            <i class="ph ph-caret-down detail-chevron"></i>
-                        </summary>
-                        <div class="detail-content">
-                            <div class="skill-tags">
-                                <span class="skill-tag">Bán 3 Đồ Khi Giao Tranh</span>
-                                <span class="skill-tag">Aura Farming</span>
-                                <span class="skill-tag">Bắn Shotgun Quy Tắc số Lẻ</span>
-                                <span class="skill-tag">Di Chuyển Viền Bo</span>
-                                <span class="skill-tag">Ngày ỉa 3 lần</span>
-                            </div>
-                        </div>
-                    </details>
-                </section>
-
-                <!-- Donate Card -->
-                <section class="donate-section" id="donate-section">
-                    <div class="donate-card">
-                        <div class="donate-header">
-                            <div class="donate-icon-wrap">
-                                <i class="ph ph-heart"></i>
-                            </div>
-                            <div>
-                                <h2 class="donate-title">Donate</h2>
-                                <p class="donate-subtitle">Ủng hộ mình tại đây nhé 💜</p>
-                            </div>
-                        </div>
-                        <div class="donate-body">
-                            <div class="donate-row">
-                                <span class="donate-label">Ngân hàng</span>
-                                <span class="donate-value">TechComBank</span>
-                            </div>
-                            <div class="donate-row">
-                                <span class="donate-label">Chủ tài khoản</span>
-                                <span class="donate-value">NGUYEN LE ANH MINH</span>
-                            </div>
-                            <div class="donate-row donate-row-copy">
-                                <div>
-                                    <span class="donate-label">Số tài khoản</span>
-                                    <span class="donate-account" id="bank-account">19073224942018</span>
+            <div class="dashboard-content">
+                <!-- HERO IDENTITY MODULE -->
+                <section class="identity-module glass-slab" data-tilt>
+                    <div class="slab-specular"></div>
+                    <div class="identity-flex">
+                        <div class="avatar-unit">
+                            <div class="avatar-ring-outer">
+                                <div class="avatar-ring-inner">
+                                    <img src="avatar.png" alt="AnyaF0rg3r" class="avatar-photo">
                                 </div>
-                                <button class="copy-btn" id="copy-bank-btn" aria-label="Copy">
-                                    <i class="ph ph-copy"></i>
-                                    <span class="copy-btn-text">Copy</span>
+                            </div>
+                        </div>
+                        <div class="identity-info">
+                            <div class="title-row">
+                                <h1 class="main-name">AnyaF0rg3r</h1>
+                                <span class="verified-icon" title="Verified Creator"><i
+                                        class="ph-fill ph-seal-check"></i></span>
+                            </div>
+                            <p class="real-name">Nguyễn Lê Anh Minh</p>
+                            <p class="bio-statement">
+                                ...
+                            </p>
+                        </div>
+                    </div>
+                    <div class="slab-glare"></div>
+                </section>
+
+                <!-- BENTO GRID SYSTEM -->
+                <div class="bento-grid">
+                    <!-- BENTO 1: SOCIAL NETWORK CHANNELS (ĐẨY LÊN TRƯỚC HỒ SƠ) -->
+                    <a href="https://github.com/AnyaF0rg3r" target="_blank" rel="noopener noreferrer"
+                        class="bento-card bento-col-1 social-tile glass-slab" data-tilt>
+                        <div class="slab-specular"></div>
+                        <div class="social-inner">
+                            <div class="social-icon-box"><i class="ph ph-github-logo"></i></div>
+                            <div class="social-meta">
+                                <span class="social-platform">GitHub</span>
+                                <span class="social-handle">@AnyaF0rg3r</span>
+                            </div>
+                            <i class="ph ph-arrow-up-right social-arrow"></i>
+                        </div>
+                        <div class="slab-glare"></div>
+                    </a>
+
+                    <a href="https://x.com/LittleBoyZ_z" target="_blank" rel="noopener noreferrer"
+                        class="bento-card bento-col-1 social-tile glass-slab" data-tilt>
+                        <div class="slab-specular"></div>
+                        <div class="social-inner">
+                            <div class="social-icon-box"><i class="ph ph-x-logo"></i></div>
+                            <div class="social-meta">
+                                <span class="social-platform">X (Twitter)</span>
+                                <span class="social-handle">@LittleBoyZ_z</span>
+                            </div>
+                            <i class="ph ph-arrow-up-right social-arrow"></i>
+                        </div>
+                        <div class="slab-glare"></div>
+                    </a>
+
+                    <a href="https://www.facebook.com/anhmiinh2603.i" target="_blank" rel="noopener noreferrer"
+                        class="bento-card bento-col-1 social-tile glass-slab" data-tilt>
+                        <div class="slab-specular"></div>
+                        <div class="social-inner">
+                            <div class="social-icon-box"><i class="ph ph-facebook-logo"></i></div>
+                            <div class="social-meta">
+                                <span class="social-platform">Facebook</span>
+                                <span class="social-handle">anhmiinh2603.i</span>
+                            </div>
+                            <i class="ph ph-arrow-up-right social-arrow"></i>
+                        </div>
+                        <div class="slab-glare"></div>
+                    </a>
+
+                    <a href="https://www.tiktok.com/@nguyenleanhminh" target="_blank" rel="noopener noreferrer"
+                        class="bento-card bento-col-1 social-tile glass-slab" data-tilt>
+                        <div class="slab-specular"></div>
+                        <div class="social-inner">
+                            <div class="social-icon-box"><i class="ph ph-tiktok-logo"></i></div>
+                            <div class="social-meta">
+                                <span class="social-platform">TikTok</span>
+                                <span class="social-handle">@nguyenleanhminh</span>
+                            </div>
+                            <i class="ph ph-arrow-up-right social-arrow"></i>
+                        </div>
+                        <div class="slab-glare"></div>
+                    </a>
+
+                    <!-- BENTO 2: HỒ SƠ TÁC CHIẾN (2-column Tile) -->
+                    <div class="bento-card bento-col-2 glass-slab" data-tilt>
+                        <div class="slab-specular"></div>
+                        <div class="card-head">
+                            <div class="card-title-group">
+                                <div class="icon-cube gold"><i class="ph-fill ph-trophy"></i></div>
+                                <div>
+                                    <h2 class="card-heading">Hồ Sơ Tác Chiến</h2>
+                                    <p class="card-subhead">Thâm niên & thành tích chiến trường</p>
+                                </div>
+                            </div>
+                            <span class="period-timestamp">2005 — Nay</span>
+                        </div>
+
+                        <div class="stats-showcase-grid">
+                            <div class="stat-cell glass-subcell">
+                                <span class="stat-number">11<small>Ấn</small></span>
+                                <span class="stat-label">Cao Thủ Chiến Thần LQM</span>
+                            </div>
+                            <div class="stat-cell glass-subcell">
+                                <span class="stat-number">15<small>Mùa</small></span>
+                                <span class="stat-label">Huyền Thoại (2x Thách Đấu)</span>
+                            </div>
+                            <div class="stat-cell glass-subcell">
+                                <span class="stat-number">n+1<small>Lần</small></span>
+                                <span class="stat-label">Phá Đảo Diamond Rush</span>
+                            </div>
+                        </div>
+
+                        <div class="record-quote glass-subcell">
+                            <i class="ph-fill ph-quotes"></i>
+                            <span>... khi nào nghĩ thêm ra thì kể tiếp -.-</span>
+                        </div>
+                        <div class="slab-glare"></div>
+                    </div>
+
+                    <!-- BENTO 3: KỸ NĂNG & THẦN THÁI (2-column Tile) -->
+                    <div class="bento-card bento-col-2 glass-slab" data-tilt>
+                        <div class="slab-specular"></div>
+                        <div class="card-head">
+                            <div class="card-title-group">
+                                <div class="icon-cube pink"><i class="ph-fill ph-lightning"></i></div>
+                                <div>
+                                    <h2 class="card-heading">Kỹ Năng & Thần Thái</h2>
+                                    <p class="card-subhead">Bộ tuyệt chiêu thực chiến độc quyền</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skills-fluid-matrix">
+                            <div class="skill-pill glass-chip highlight-pink">
+                                <i class="ph ph-swap"></i>
+                                <span>Bán 3 Đồ Khi Giao Tranh</span>
+                            </div>
+                            <div class="skill-pill glass-chip highlight-gold">
+                                <i class="ph ph-plant"></i>
+                                <span>Aura Farming Thần Sầu</span>
+                            </div>
+                            <div class="skill-pill glass-chip">
+                                <i class="ph ph-crosshair"></i>
+                                <span>Bắn Shotgun Quy Tắc Số Lẻ</span>
+                            </div>
+                            <div class="skill-pill glass-chip">
+                                <i class="ph ph-arrows-out-cardinal"></i>
+                                <span>Di Chuyển Viền Bo Ảo Ảnh</span>
+                            </div>
+                            <div class="skill-pill glass-chip">
+                                <i class="ph ph-brain"></i>
+                                <span>Đọc Thấu Suy Nghĩ Đối Thủ</span>
+                            </div>
+                            <div class="skill-pill glass-chip">
+                                <i class="ph ph-clock"></i>
+                                <span>Ngày ỉa 3 lần</span>
+                            </div>
+                        </div>
+                        <div class="slab-glare"></div>
+                    </div>
+
+                    <!-- BENTO 4: VIP GLASS DONATE CARD (4-column Card) -->
+                    <div class="bento-card bento-col-4 donate-vip-card glass-slab" data-tilt>
+                        <div class="slab-specular"></div>
+                        <div class="donate-shimmer-bar"></div>
+
+                        <div class="vip-card-layout">
+                            <div class="vip-card-left">
+                                <div class="vip-chip-row">
+                                    <div class="chip-emblem"><i class="ph-fill ph-circuitry"></i></div>
+                                    <span class="bank-brand">TechComBank</span>
+                                </div>
+                                <div class="account-display">
+                                    <span class="acc-caption">Số Tài Khoản Tiếp Tế</span>
+                                    <span class="acc-digits" id="bank-account">19073224942018</span>
+                                </div>
+                                <span class="holder-name">NGUYEN LE ANH MINH</span>
+                            </div>
+
+                            <div class="vip-card-right">
+                                <div class="peanut-fund-badge">
+                                    <span class="peanut-float">🥜</span>
+                                    <span class="fund-title">Dự Án Nuôi Tôi</span>
+                                </div>
+                                <button class="action-copy-btn" id="copy-bank-btn" aria-label="Sao chép số tài khoản">
+                                    <i class="ph ph-copy" id="copy-icon"></i>
+                                    <span class="copy-text">Sao Chép STK</span>
                                 </button>
                             </div>
                         </div>
-                        <!-- Copy success toast -->
-                        <div class="copy-toast" id="copy-toast">
-                            <i class="ph ph-check-circle"></i>
-                            <span>copied</span>
-                        </div>
-                    </div>
-                </section>
 
-                <!-- Footer -->
-                <footer class="footer">
-                    <p>unknown.pockPock © 2026</p>
+                        <!-- Toast Feedback -->
+                        <div class="copy-alert-toast" id="copy-toast" role="status" aria-live="polite">
+                            <i class="ph-fill ph-check-circle"></i>
+                            <span>Đã sao chép 19073224942018! Cảm ơn bạn rất nhiều!</span>
+                        </div>
+                        <div class="slab-glare"></div>
+                    </div>
+                </div>
+
+                <!-- Sleek Minimal Footer -->
+                <footer class="site-footer">
+                    <p>AnyaF0rg3r © 2026 </p>
                 </footer>
             </div>
         </main>
     </div>
 
-    <!-- Theme Toggle -->
-    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
-        <i class="ph ph-moon"></i>
-    </button>
+    <!-- Celebration Particles Layer -->
+    <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
 
     <script src="script.js"></script>
 </body>
