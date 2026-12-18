@@ -11,11 +11,10 @@
 
 // Slideshow with captions + dots
 (function () {
-  var imgs = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var imgs = Array.prototype.slice.call(document.querySelectorAll(".bg-slide"));
   var dots = Array.prototype.slice.call(document.querySelectorAll(".showcase-dots .dot"));
   var progress = document.getElementById("slide-progress");
-  var backdropImg = document.querySelector(".backdrop-img");
-  var sources = ["anya-character.png", "anya-spy.png", "anya-esper.png"];
+
   var tag = document.getElementById("caption-tag");
   var name = document.getElementById("caption-name");
   var captions = [
@@ -30,7 +29,6 @@
     i = (n + imgs.length) % imgs.length;
     imgs[i].classList.add("active"); dots[i].classList.add("active");
     tag.textContent = captions[i][0]; name.textContent = captions[i][1];
-    if (backdropImg) backdropImg.src = sources[i];
     if (progress) {
       progress.style.transition = "none"; progress.style.width = "0";
       requestAnimationFrame(function () {
@@ -247,4 +245,21 @@
       el.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
     });
   });
+})();
+
+// Background parallax: stage drifts with pointer and scroll
+(function () {
+  var stage = document.getElementById("bg-stage");
+  if (!stage || reducedMotion) return;
+  var tx = 0, ty = 0, cx = 0, cy = 0;
+  window.addEventListener("pointermove", function (e) {
+    tx = (e.clientX / innerWidth - .5) * -22;
+    ty = (e.clientY / innerHeight - .5) * -16;
+  }, { passive: true });
+  (function loop() {
+    cx += (tx - cx) * .045; cy += (ty - cy) * .045;
+    var sy = Math.min(scrollY * .06, 60);
+    stage.style.transform = "translate3d(" + cx + "px," + (cy + sy) + "px,0)";
+    requestAnimationFrame(loop);
+  })();
 })();

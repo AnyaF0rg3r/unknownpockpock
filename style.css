@@ -14,7 +14,7 @@
     inset 1px 0 0 rgba(255,255,255,.35),
     0 18px 44px rgba(122,45,84,.16);
   --chip-bg:rgba(255,255,255,.45);
-  --veil:linear-gradient(180deg,rgba(253,244,247,.55),rgba(253,244,247,.82) 60%,rgba(253,244,247,.94));
+  --veil:linear-gradient(180deg,rgba(253,244,247,.34),rgba(253,244,247,.58) 55%,rgba(253,244,247,.80));
 }
 html[data-theme="dark"]{
   --text:#f8eff4;
@@ -28,7 +28,7 @@ html[data-theme="dark"]{
     inset 1px 0 0 rgba(255,255,255,.14),
     0 18px 44px rgba(0,0,0,.42);
   --chip-bg:rgba(255,255,255,.10);
-  --veil:linear-gradient(180deg,rgba(18,11,17,.58),rgba(18,11,17,.84) 60%,rgba(18,11,17,.95));
+  --veil:linear-gradient(180deg,rgba(18,11,17,.40),rgba(18,11,17,.64) 55%,rgba(18,11,17,.86));
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -43,10 +43,31 @@ html[data-theme="dark"] body{background:#160f17}
 
 /* Rich colorful backdrop — glass needs something beautiful behind it */
 .backdrop{position:fixed;inset:0;z-index:-3;overflow:hidden}
-.backdrop-img{
-  position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;object-position:center 22%;
-  filter:blur(46px) saturate(1.7);transform:scale(1.08);
+.bg-stage{position:absolute;inset:-4%;will-change:transform}
+.bg-slide{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 16%;
+  opacity:0;filter:saturate(1.22) contrast(1.05);
+  transition:opacity 1.7s ease;
 }
+.bg-slide.active{opacity:1}
+.bg-slide.kb-1.active{animation:kb1 7s ease forwards}
+.bg-slide.kb-2.active{animation:kb2 7s ease forwards}
+.bg-slide.kb-3.active{animation:kb3 7s ease forwards}
+@keyframes kb1{from{transform:scale(1.16) translate(1.6%,1.2%)}to{transform:scale(1.05) translate(-1.2%,-1.4%)}}
+@keyframes kb2{from{transform:scale(1.05) translate(-1.8%,-1%)}to{transform:scale(1.17) translate(1.4%,1.2%)}}
+@keyframes kb3{from{transform:scale(1.13) translateY(2.2%) rotate(.6deg)}to{transform:scale(1.05) translateY(-1.8%) rotate(-.5deg)}}
+.bg-grade{
+  position:absolute;inset:0;mix-blend-mode:overlay;opacity:.55;
+  background:linear-gradient(125deg,#e75480,#9b5de5 48%,#f6bd60);
+  background-size:220% 220%;animation:grade-flow 14s ease-in-out infinite alternate;
+}
+@keyframes grade-flow{from{background-position:0% 40%}to{background-position:100% 60%}}
+.bg-sweep{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 40%,rgba(255,255,255,.20) 50%,transparent 60%);
+  background-size:260% 100%;animation:shine 9s ease-in-out infinite;
+}
+.bg-vignette{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 42%,transparent 52%,rgba(30,8,22,.38) 100%)}
 .blob{position:absolute;border-radius:50%;filter:blur(64px);opacity:.65;mix-blend-mode:screen;will-change:transform}
 .blob-1{width:540px;height:540px;left:-150px;top:-170px;background:radial-gradient(circle at 35% 35%,#ffc2d6,#e75480 72%);animation:drift1 19s ease-in-out infinite alternate}
 .blob-2{width:470px;height:470px;right:-130px;top:20%;background:radial-gradient(circle at 35% 35%,#e2c9ff,#9b5de5 72%);animation:drift2 23s ease-in-out infinite alternate}
@@ -139,30 +160,18 @@ h1{font-size:47px;font-weight:900;line-height:1.1;letter-spacing:-.028em}
   padding:8px 16px;border-radius:99px;backdrop-filter:blur(10px);
 }
 
-/* Showcase slideshow below profile */
-.showcase{padding:12px;border-radius:34px}
-.showcase-frame{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/9;background:#f3dbe4}
-.slide{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;
-  opacity:0;transform:scale(1.1);transition:opacity 1.15s ease;
+/* Floating background caption pill */
+.bg-caption{
+  position:fixed;left:22px;bottom:22px;z-index:45;
+  display:flex;align-items:center;gap:14px;padding:12px 20px;border-radius:99px;overflow:hidden;
 }
-.slide.active{opacity:1;animation:kenburns 6.5s ease forwards}
-@keyframes kenburns{from{transform:scale(1.13) translateY(0)}to{transform:scale(1.03) translateY(-1.6%)}}
-.showcase-shine{
-  position:absolute;inset:0;pointer-events:none;z-index:2;
-  background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.30) 50%,transparent 64%);
-  background-size:250% 100%;animation:shine 6.5s ease-in-out infinite;
-}
-@keyframes shine{0%,100%{background-position:125% 0}50%{background-position:-25% 0}}
-.showcase-fade{position:absolute;inset:auto 0 0 0;height:48%;z-index:2;background:linear-gradient(to top,rgba(36,11,25,.66),transparent)}
-.showcase-caption{position:absolute;left:26px;bottom:44px;z-index:3;color:#fff;display:flex;flex-direction:column;gap:1px}
-.caption-tag{font-size:12px;font-weight:800;letter-spacing:.34em;color:#ffd3e1}
-.caption-name{font-size:32px;font-weight:900;letter-spacing:-.01em;text-shadow:0 2px 20px rgba(0,0,0,.4)}
-.showcase-dots{position:absolute;right:24px;bottom:46px;z-index:3;display:flex;gap:8px}
-.dot{width:9px;height:9px;border:none;border-radius:99px;background:rgba(255,255,255,.55);cursor:pointer;padding:0;transition:all .4s ease}
-.dot.active{width:30px;background:#fff}
-.showcase-progress{position:absolute;left:0;right:0;bottom:0;height:4px;z-index:3;background:rgba(255,255,255,.25)}
-.showcase-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-3))}
+.caption-tag{font-size:11.5px;font-weight:800;letter-spacing:.3em;color:var(--accent)}
+.caption-name{font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+.showcase-dots{display:flex;gap:7px}
+.dot{width:8px;height:8px;border:none;border-radius:99px;background:var(--muted);opacity:.45;cursor:pointer;padding:0;transition:all .4s ease}
+.dot.active{width:26px;background:var(--accent);opacity:1}
+.bg-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.28)}
+.bg-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-3))}
 
 /* Marquee */
 .marquee{overflow:hidden;padding:12px 0;border-radius:99px;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
@@ -245,8 +254,8 @@ html[data-theme="dark"] .toast{color:#22151d;background:#f8eff4}
   .avatar-wrap,.avatar{width:88px;height:88px}
   .avatar{border-radius:27px}
   .avatar-ring{border-radius:32px}
-  .showcase-frame{aspect-ratio:4/3}
-  .caption-name{font-size:25px}
+  .bg-caption{left:14px;bottom:14px;padding:10px 16px;gap:10px}
+  .caption-name{display:none}
   .socials{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr}
   .card{padding:22px}

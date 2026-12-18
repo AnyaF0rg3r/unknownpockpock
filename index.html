@@ -22,11 +22,18 @@
 </svg>
 
 <div class="backdrop" aria-hidden="true">
-  <img src="anya-character.png" alt="" class="backdrop-img">
+  <div class="bg-stage" id="bg-stage">
+    <img src="anya-character.png" alt="" class="bg-slide active kb-1">
+    <img src="anya-spy.png" alt="" class="bg-slide kb-2">
+    <img src="anya-esper.png" alt="" class="bg-slide kb-3">
+  </div>
+  <span class="bg-grade"></span>
   <span class="blob blob-1"></span>
   <span class="blob blob-2"></span>
   <span class="blob blob-3"></span>
+  <span class="bg-sweep"></span>
   <span class="backdrop-veil"></span>
+  <span class="bg-vignette"></span>
 </div>
 <canvas id="sparkles" aria-hidden="true"></canvas>
 <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -49,27 +56,6 @@
       <p class="bio"><span id="typewriter"></span><span class="caret"></span></p>
     </div>
     <span class="profile-badge">✦ Verified Creator</span>
-  </section>
-
-  <!-- AUTO-CHANGING VISUAL, BELOW PROFILE -->
-  <section class="showcase glass" id="showcase" aria-label="Ảnh Anya tự động chuyển">
-    <div class="showcase-frame">
-      <img src="anya-character.png" alt="Anya Starlight" class="slide active">
-      <img src="anya-spy.png" alt="Anya Secret Agent" class="slide">
-      <img src="anya-esper.png" alt="Anya Esper Awakening" class="slide">
-      <div class="showcase-shine"></div>
-      <div class="showcase-fade"></div>
-      <div class="showcase-caption">
-        <span class="caption-tag" id="caption-tag">STARLIGHT</span>
-        <span class="caption-name" id="caption-name">Anya Forger</span>
-      </div>
-      <div class="showcase-dots">
-        <button class="dot active" data-slide="0" aria-label="Ảnh 1"></button>
-        <button class="dot" data-slide="1" aria-label="Ảnh 2"></button>
-        <button class="dot" data-slide="2" aria-label="Ảnh 3"></button>
-      </div>
-      <div class="showcase-progress"><span id="slide-progress"></span></div>
-    </div>
   </section>
 
   <div class="marquee glass" aria-hidden="true">
@@ -147,6 +133,17 @@
   </section>
 
   <footer class="footer">AnyaF0rg3r © 2026 · littleboy.loc.cc</footer>
+</div>
+
+<div class="bg-caption glass lens" aria-label="Ảnh nền đang chiếu">
+  <span class="caption-tag" id="caption-tag">STARLIGHT</span>
+  <span class="caption-name" id="caption-name">Anya Forger</span>
+  <span class="showcase-dots">
+    <button class="dot active" data-slide="0" aria-label="Ảnh nền 1"></button>
+    <button class="dot" data-slide="1" aria-label="Ảnh nền 2"></button>
+    <button class="dot" data-slide="2" aria-label="Ảnh nền 3"></button>
+  </span>
+  <span class="bg-progress"><span id="slide-progress"></span></span>
 </div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <script src="script.js"></script>
