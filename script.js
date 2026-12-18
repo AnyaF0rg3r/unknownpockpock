@@ -11,8 +11,11 @@
 
 // Slideshow with captions + dots
 (function () {
-  var imgs = Array.prototype.slice.call(document.querySelectorAll(".visual-img"));
-  var dots = Array.prototype.slice.call(document.querySelectorAll(".visual-dots .dot"));
+  var imgs = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var dots = Array.prototype.slice.call(document.querySelectorAll(".showcase-dots .dot"));
+  var progress = document.getElementById("slide-progress");
+  var backdropImg = document.querySelector(".backdrop-img");
+  var sources = ["anya-character.png", "anya-spy.png", "anya-esper.png"];
   var tag = document.getElementById("caption-tag");
   var name = document.getElementById("caption-name");
   var captions = [
@@ -27,12 +30,19 @@
     i = (n + imgs.length) % imgs.length;
     imgs[i].classList.add("active"); dots[i].classList.add("active");
     tag.textContent = captions[i][0]; name.textContent = captions[i][1];
+    if (backdropImg) backdropImg.src = sources[i];
+    if (progress) {
+      progress.style.transition = "none"; progress.style.width = "0";
+      requestAnimationFrame(function () {
+        progress.style.transition = "width 5.2s linear"; progress.style.width = "100%";
+      });
+    }
   }
   function play() { if (!reducedMotion) timer = setInterval(function () { show(i + 1); }, 5200); }
   dots.forEach(function (d, idx) {
     d.addEventListener("click", function () { clearInterval(timer); show(idx); play(); });
   });
-  play();
+  show(0); play();
 })();
 
 // Typewriter bio
@@ -224,5 +234,17 @@
       try { document.execCommand("copy"); } catch (e) {}
       document.body.removeChild(ta); done();
     }
+  });
+})();
+
+// Liquid glass specular highlight follows the pointer
+(function () {
+  if (reducedMotion || window.matchMedia("(hover: none)").matches) return;
+  document.querySelectorAll(".glass").forEach(function (el) {
+    el.addEventListener("pointermove", function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+      el.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+    });
   });
 })();
