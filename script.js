@@ -82,6 +82,13 @@
     });
   }, { threshold: 0.12 });
   revealEls.forEach(function (el) { io.observe(el); });
+  // Safety net: never leave content hidden if the observer misses
+  setTimeout(function () {
+    revealEls.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < innerHeight * 1.2) el.classList.add("visible");
+    });
+  }, 900);
 })();
 
 // 3D tilt + spotlight tracking
