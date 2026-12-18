@@ -1,3 +1,5 @@
+var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 // Theme: follow the visitor's browser/OS setting automatically, live
 (function () {
   var mq = window.matchMedia("(prefers-color-scheme: dark)");
