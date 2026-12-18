@@ -4,15 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anh Minh — AnyaF0rg3r</title>
-<meta name="description" content="AnyaF0rg3r • Nguyễn Lê Anh Minh">
+<meta name="description" content="AnyaF0rg3r • Nguyễn Lê Anh Minh — Đọc thấu suy nghĩ đối thủ.">
 <link rel="icon" type="image/png" href="avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- SVG refraction filter (Chromium progressive enhancement) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="liquid-lens" x="-5%" y="-5%" width="110%" height="110%">
     <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise"/>
@@ -21,6 +20,16 @@
   </filter>
 </svg>
 
+<!-- Preloader: counter + curtain -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="pre-inner">
+    <span class="pre-word">ANYAF0RGR</span>
+    <span class="pre-count" id="pre-count">0</span>
+  </div>
+  <div class="pre-bar"><span id="pre-bar-fill"></span></div>
+</div>
+
+<!-- Living background: 3 Anya images auto-rotating -->
 <div class="backdrop" aria-hidden="true">
   <div class="bg-stage" id="bg-stage">
     <img src="anya-character.png" alt="" class="bg-slide active kb-1">
@@ -30,75 +39,99 @@
   <span class="bg-grade"></span>
   <span class="blob blob-1"></span>
   <span class="blob blob-2"></span>
-  <span class="blob blob-3"></span>
   <span class="bg-sweep"></span>
   <span class="bg-flash" id="bg-flash"></span>
   <span class="backdrop-veil"></span>
   <span class="bg-vignette"></span>
 </div>
 <canvas id="sparkles" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
 
-<div class="page">
-  <header class="nav glass lens">
-    <span class="brand"><span class="live-dot"></span>AnyaF0rg3r</span>
-    <span class="nav-domain">littleboy.loc.cc</span>
-  </header>
+<header class="nav glass lens">
+  <span class="brand"><span class="live-dot"></span>AnyaF0rg3r</span>
+  <nav class="nav-links">
+    <a href="#hoso" class="magnetic">Hồ sơ</a>
+    <a href="#kynang" class="magnetic">Kỹ năng</a>
+    <a href="#donate" class="magnetic">Nuôi tôi</a>
+  </nav>
+  <span class="nav-domain">littleboy.loc.cc</span>
+</header>
 
-  <!-- PROFILE -->
-  <section class="profile glass">
-    <div class="avatar-wrap">
-      <img src="avatar.png" alt="AnyaF0rg3r" class="avatar">
-      <span class="avatar-ring"></span>
+<main class="page">
+  <!-- HERO: kinetic type -->
+  <section class="hero">
+    <p class="hero-eyebrow reveal-line"><span>✦ Nguyễn Lê Anh Minh — Verified Creator</span></p>
+    <h1 class="hero-title" aria-label="AnyaF0rg3r">
+      <span class="line-mask"><span class="hero-line solid" data-split>ANYA</span></span>
+      <span class="line-mask"><span class="hero-line outline" data-split>F0RGR</span><span class="hero-star">✦</span></span>
+    </h1>
+    <div class="hero-row">
+      <div class="avatar-orb">
+        <img src="avatar.png" alt="AnyaF0rg3r">
+        <span class="orb-ring"></span>
+        <span class="orb-ring r2"></span>
+      </div>
+      <div class="hero-copy">
+        <p class="bio"><span id="typewriter"></span><span class="caret"></span></p>
+        <p class="hero-sub">Chiến Thần LQM · Aura farming thần sầu · Đọc thấu suy nghĩ đối thủ trước khi giao tranh.</p>
+      </div>
+      <a class="scroll-cue magnetic" href="#hoso" aria-label="Cuộn xuống">
+        <span>CUỘN</span><span class="cue-line"></span>
+      </a>
     </div>
-    <div class="profile-text">
-      <h1>AnyaF0rg3r</h1>
-      <p class="real-name">Nguyễn Lê Anh Minh</p>
-      <p class="bio"><span id="typewriter"></span><span class="caret"></span></p>
-    </div>
-    <span class="profile-badge">✦ Verified Creator</span>
   </section>
 
-  <div class="marquee glass" aria-hidden="true">
-    <div class="marquee-track">
-      <span>ANYAF0RGR ✦ LITTLEBOY ✦ CHIẾN THẦN ✦ AURA FARMING ✦ DIAMOND RUSH ✦&nbsp;</span>
-      <span>ANYAF0RGR ✦ LITTLEBOY ✦ CHIẾN THẦN ✦ AURA FARMING ✦ DIAMOND RUSH ✦&nbsp;</span>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee-track">
+      <span>CHIẾN THẦN ✦ AURA FARMING ✦ DIAMOND RUSH ✦ ĐỌC THẤU SUY NGHĨ ✦ LITTLEBOY ✦&nbsp;</span>
+      <span>CHIẾN THẦN ✦ AURA FARMING ✦ DIAMOND RUSH ✦ ĐỌC THẤU SUY NGHĨ ✦ LITTLEBOY ✦&nbsp;</span>
     </div>
   </div>
 
-  <nav class="socials" aria-label="Mạng xã hội">
-    <a class="social glass tilt" href="https://github.com/AnyaF0rg3r" target="_blank" rel="noopener noreferrer">
-      <span class="social-name">GitHub</span><span class="social-handle">@AnyaF0rg3r</span><span class="arrow">↗</span>
-    </a>
-    <a class="social glass tilt" href="https://x.com/LittleBoyZ_z" target="_blank" rel="noopener noreferrer">
-      <span class="social-name">X (Twitter)</span><span class="social-handle">@LittleBoyZ_z</span><span class="arrow">↗</span>
-    </a>
-    <a class="social glass tilt" href="https://www.facebook.com/anhmiinh2603.i" target="_blank" rel="noopener noreferrer">
-      <span class="social-name">Facebook</span><span class="social-handle">anhmiinh2603.i</span><span class="arrow">↗</span>
-    </a>
-    <a class="social glass tilt" href="https://www.tiktok.com/@nguyenleanhminh" target="_blank" rel="noopener noreferrer">
-      <span class="social-name">TikTok</span><span class="social-handle">@nguyenleanhminh</span><span class="arrow">↗</span>
-    </a>
-  </nav>
+  <!-- 01 SOCIALS -->
+  <section class="section" id="ketnoi">
+    <div class="section-head">
+      <span class="section-no">01</span>
+      <h2 class="scramble" data-text="Kết nối">Kết nối</h2>
+      <span class="section-rule"></span>
+    </div>
+    <nav class="socials" aria-label="Mạng xã hội">
+      <a class="social glass tilt magnetic-soft" href="https://github.com/AnyaF0rg3r" target="_blank" rel="noopener noreferrer">
+        <span class="social-name">GitHub</span><span class="social-handle">@AnyaF0rg3r</span><span class="arrow">↗</span>
+      </a>
+      <a class="social glass tilt magnetic-soft" href="https://x.com/LittleBoyZ_z" target="_blank" rel="noopener noreferrer">
+        <span class="social-name">X (Twitter)</span><span class="social-handle">@LittleBoyZ_z</span><span class="arrow">↗</span>
+      </a>
+      <a class="social glass tilt magnetic-soft" href="https://www.facebook.com/anhmiinh2603.i" target="_blank" rel="noopener noreferrer">
+        <span class="social-name">Facebook</span><span class="social-handle">anhmiinh2603.i</span><span class="arrow">↗</span>
+      </a>
+      <a class="social glass tilt magnetic-soft" href="https://www.tiktok.com/@nguyenleanhminh" target="_blank" rel="noopener noreferrer">
+        <span class="social-name">TikTok</span><span class="social-handle">@nguyenleanhminh</span><span class="arrow">↗</span>
+      </a>
+    </nav>
+  </section>
 
-  <section class="card glass tilt">
-    <div class="card-head">
-      <div>
-        <h2>Hồ sơ tác chiến</h2>
-        <p class="card-sub">Thâm niên &amp; thành tích chiến trường</p>
-      </div>
+  <!-- 02 RECORD: sticky stacking -->
+  <section class="section" id="hoso">
+    <div class="section-head">
+      <span class="section-no">02</span>
+      <h2 class="scramble" data-text="Hồ sơ tác chiến">Hồ sơ tác chiến</h2>
+      <span class="section-rule"></span>
       <span class="period">2005 — Nay</span>
     </div>
     <div class="stats">
-      <div class="stat">
+      <div class="stat glass tilt">
         <span class="stat-number"><span class="count" data-count="11">0</span><small>ấn</small></span>
         <span class="stat-label">Cao thủ Chiến Thần LQM</span>
       </div>
-      <div class="stat">
+      <div class="stat glass tilt">
         <span class="stat-number"><span class="count" data-count="15">0</span><small>mùa</small></span>
         <span class="stat-label">Huyền thoại (2× Thách Đấu)</span>
       </div>
-      <div class="stat">
+      <div class="stat glass tilt">
         <span class="stat-number">n+1<small>lần</small></span>
         <span class="stat-label">Phá đảo Diamond Rush</span>
       </div>
@@ -106,35 +139,46 @@
     <p class="quote">“... khi nào nghĩ thêm ra thì kể tiếp -.-”</p>
   </section>
 
-  <section class="card glass tilt">
-    <div class="card-head">
-      <div>
-        <h2>Kỹ năng &amp; thần thái</h2>
-        <p class="card-sub">Bộ tuyệt chiêu thực chiến độc quyền</p>
-      </div>
+  <!-- 03 SKILLS -->
+  <section class="section" id="kynang">
+    <div class="section-head">
+      <span class="section-no">03</span>
+      <h2 class="scramble" data-text="Kỹ năng & thần thái">Kỹ năng &amp; thần thái</h2>
+      <span class="section-rule"></span>
     </div>
     <ul class="skills">
-      <li class="skill highlight">Bán 3 đồ khi giao tranh</li>
-      <li class="skill highlight">Aura farming thần sầu</li>
-      <li class="skill">Bắn shotgun quy tắc số lẻ</li>
-      <li class="skill">Di chuyển viền bo ảo ảnh</li>
-      <li class="skill">Đọc thấu suy nghĩ đối thủ</li>
-      <li class="skill">Ngày ỉa 3 lần</li>
+      <li class="skill highlight glass">Bán 3 đồ khi giao tranh</li>
+      <li class="skill highlight glass">Aura farming thần sầu</li>
+      <li class="skill glass">Bắn shotgun quy tắc số lẻ</li>
+      <li class="skill glass">Di chuyển viền bo ảo ảnh</li>
+      <li class="skill glass">Đọc thấu suy nghĩ đối thủ</li>
+      <li class="skill glass">Ngày ỉa 3 lần</li>
     </ul>
   </section>
 
-  <section class="card donate glass tilt">
-    <div class="donate-info">
-      <p class="donate-title">🥜 Dự án nuôi tôi</p>
-      <p class="donate-bank">Techcombank · <span id="bank-account">19073224942018</span></p>
-      <p class="donate-holder">NGUYEN LE ANH MINH</p>
+  <!-- 04 DONATE -->
+  <section class="section" id="donate">
+    <div class="section-head">
+      <span class="section-no">04</span>
+      <h2 class="scramble" data-text="Dự án nuôi tôi">Dự án nuôi tôi</h2>
+      <span class="section-rule"></span>
     </div>
-    <button class="copy-btn" id="copy-bank-btn">Sao chép STK</button>
-    <p class="toast" id="copy-toast" role="status" aria-live="polite">Đã sao chép! Cảm ơn bạn rất nhiều!</p>
+    <div class="donate glass tilt">
+      <div class="donate-info">
+        <p class="donate-title">🥜 Nuôi Anya bằng đậu phộng</p>
+        <p class="donate-bank">Techcombank · <span id="bank-account">19073224942018</span></p>
+        <p class="donate-holder">NGUYEN LE ANH MINH</p>
+      </div>
+      <button class="copy-btn magnetic" id="copy-bank-btn">Sao chép STK</button>
+      <p class="toast" id="copy-toast" role="status" aria-live="polite">Đã sao chép! Cảm ơn bạn rất nhiều!</p>
+    </div>
   </section>
 
-  <footer class="footer">AnyaF0rg3r © 2026 · littleboy.loc.cc</footer>
-</div>
+  <footer class="footer">
+    <p class="footer-giant" aria-hidden="true">ANYAF0RGR</p>
+    <p class="footer-meta">AnyaF0rg3r © 2026 · littleboy.loc.cc · <span id="local-time"></span></p>
+  </footer>
+</main>
 
 <div class="bg-caption glass lens" aria-label="Ảnh nền đang chiếu">
   <span class="caption-tag" id="caption-tag">STARLIGHT</span>
