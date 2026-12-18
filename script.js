@@ -9,10 +9,9 @@
   else if (mq.addListener) mq.addListener(apply);
 })();
 
-// Slideshow with captions + dots
+// Background slideshow (automatic only)
 (function () {
   var imgs = Array.prototype.slice.call(document.querySelectorAll(".bg-slide"));
-  var dots = Array.prototype.slice.call(document.querySelectorAll(".showcase-dots .dot"));
   var progress = document.getElementById("slide-progress");
 
   var tag = document.getElementById("caption-tag");
@@ -25,9 +24,9 @@
   if (!imgs.length) return;
   var i = 0, timer = null;
   function show(n) {
-    imgs[i].classList.remove("active"); dots[i].classList.remove("active");
+    imgs[i].classList.remove("active");
     i = (n + imgs.length) % imgs.length;
-    imgs[i].classList.add("active"); dots[i].classList.add("active");
+    imgs[i].classList.add("active");
     tag.textContent = captions[i][0]; name.textContent = captions[i][1];
     if (progress) {
       progress.style.transition = "none"; progress.style.width = "0";
@@ -37,9 +36,6 @@
     }
   }
   function play() { if (!reducedMotion) timer = setInterval(function () { show(i + 1); }, 5200); }
-  dots.forEach(function (d, idx) {
-    d.addEventListener("click", function () { clearInterval(timer); show(idx); play(); });
-  });
   show(0); play();
 })();
 

@@ -167,9 +167,6 @@ h1{font-size:47px;font-weight:900;line-height:1.1;letter-spacing:-.028em}
 }
 .caption-tag{font-size:11.5px;font-weight:800;letter-spacing:.3em;color:var(--accent)}
 .caption-name{font-size:15.5px;font-weight:800;letter-spacing:-.01em}
-.showcase-dots{display:flex;gap:7px}
-.dot{width:8px;height:8px;border:none;border-radius:99px;background:var(--muted);opacity:.45;cursor:pointer;padding:0;transition:all .4s ease}
-.dot.active{width:26px;background:var(--accent);opacity:1}
 .bg-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.28)}
 .bg-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-3))}
 
