@@ -124,7 +124,7 @@ document.querySelectorAll("[data-split]").forEach(function (el) {
 
 /* Scroll reveal + scramble headings + count-up */
 (function () {
-  var targets = document.querySelectorAll(".section-head, .social, .stat, .skill, .donate, .quote, .footer-giant");
+  var targets = document.querySelectorAll(".section-head, .social, .esper, .donate, .footer-giant");
   targets.forEach(function (el, idx) {
     el.classList.add("io");
     el.style.transitionDelay = ((idx % 4) * 0.08) + "s";
@@ -374,4 +374,86 @@ document.querySelectorAll("[data-split]").forEach(function (el) {
   }
   tick();
   setInterval(tick, 1000);
+})();
+
+/* Esper mind reading + aura farming */
+(function () {
+  var orb = document.getElementById("mind-orb");
+  var reading = document.getElementById("mind-reading");
+  if (!orb || !reading) return;
+  var thoughts = [
+    "“Bạn đang nghĩ... web này ngầu quá.”",
+    "“Trong đầu bạn toàn là đậu phộng.”",
+    "“Bạn sắp bấm nút sao chép STK.”",
+    "“Anya nghe thấy: waku waku!”",
+    "“Bạn đang farm aura trong im lặng.”",
+    "“Suy nghĩ của bạn: thêm hiệu ứng nữa đi.”",
+    "“Bạn vừa nghĩ đến việc cuộn xuống tiếp.”",
+    "“Đầu bạn đang phát nhạc nền anime.”",
+    "“Bạn đang giấu một bí mật... là bạn thích web này.”",
+    "“Sóng não cho thấy: đói rồi, ăn đậu phộng thôi.”"
+  ];
+  var last = -1, busy = false;
+  var glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789✦#%&";
+  orb.addEventListener("click", function () {
+    if (busy) return;
+    busy = true;
+    orb.classList.add("reading");
+    reading.textContent = "... đang đọc ...";
+    var idx;
+    do { idx = Math.floor(Math.random() * thoughts.length); } while (idx === last);
+    last = idx;
+    var final = thoughts[idx];
+    setTimeout(function () {
+      orb.classList.remove("reading");
+      if (reducedMotion) { reading.textContent = final; busy = false; return; }
+      var frame = 0, total = 30;
+      var iv = setInterval(function () {
+        frame++;
+        var reveal = Math.floor(final.length * frame / total);
+        var out = final.slice(0, reveal);
+        for (var k = reveal; k < final.length; k++) {
+          out += final[k] === " " ? " " : glyphs[Math.floor(Math.random() * glyphs.length)];
+        }
+        reading.textContent = out;
+        if (frame >= total) { reading.textContent = final; clearInterval(iv); busy = false; }
+      }, 30);
+    }, 950);
+  });
+
+  var btn = document.getElementById("aura-btn");
+  var fill = document.getElementById("aura-fill");
+  var rank = document.getElementById("aura-rank");
+  var aura = 0, charging = false, raf = null;
+  var ranks = [
+    [0, "Chưa farm"], [18, "Có mùi aura"], [38, "Aura farming"],
+    [58, "Aura thần sầu"], [78, "Chiến Thần Aura"], [97, "AURA VÔ CỰC ✦"]
+  ];
+  function render() {
+    fill.style.width = aura + "%";
+    var label = ranks[0][1];
+    ranks.forEach(function (r) { if (aura >= r[0]) label = r[1]; });
+    rank.textContent = label + " · " + Math.round(aura) + "%";
+  }
+  function loop() {
+    aura = Math.min(100, aura + (charging ? 0.85 : -0.22));
+    if (aura < 0) aura = 0;
+    render();
+    if (charging || aura > 0) raf = requestAnimationFrame(loop);
+    else raf = null;
+  }
+  function start(e) {
+    e.preventDefault();
+    charging = true;
+    btn.classList.add("charging");
+    if (!raf) raf = requestAnimationFrame(loop);
+  }
+  function stop() {
+    charging = false;
+    btn.classList.remove("charging");
+  }
+  btn.addEventListener("pointerdown", start);
+  window.addEventListener("pointerup", stop);
+  btn.addEventListener("pointerleave", stop);
+  render();
 })();
