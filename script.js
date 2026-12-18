@@ -1,59 +1,221 @@
-// Theme: remember choice, default to system preference
+// Theme: follow the visitor's browser/OS setting automatically, live
 (function () {
-  var saved = null;
-  try { saved = localStorage.getItem("theme"); } catch (e) {}
-  var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  var theme = saved || (prefersDark ? "dark" : "light");
-  document.documentElement.setAttribute("data-theme", theme);
-
-  var btn = document.getElementById("theme-toggle");
-  function renderIcon() {
-    btn.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "☀" : "☾";
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  function apply() {
+    document.documentElement.setAttribute("data-theme", mq.matches ? "dark" : "light");
   }
-  renderIcon();
-  btn.addEventListener("click", function () {
-    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("theme", next); } catch (e) {}
-    renderIcon();
+  apply();
+  if (mq.addEventListener) mq.addEventListener("change", apply);
+  else if (mq.addListener) mq.addListener(apply);
+})();
+
+// Slideshow with captions + dots
+(function () {
+  var imgs = Array.prototype.slice.call(document.querySelectorAll(".visual-img"));
+  var dots = Array.prototype.slice.call(document.querySelectorAll(".visual-dots .dot"));
+  var tag = document.getElementById("caption-tag");
+  var name = document.getElementById("caption-name");
+  var captions = [
+    ["STARLIGHT", "Anya Forger"],
+    ["SECRET AGENT", "Anya Forger"],
+    ["ESPER AWAKENING", "Anya Forger"]
+  ];
+  if (!imgs.length) return;
+  var i = 0, timer = null;
+  function show(n) {
+    imgs[i].classList.remove("active"); dots[i].classList.remove("active");
+    i = (n + imgs.length) % imgs.length;
+    imgs[i].classList.add("active"); dots[i].classList.add("active");
+    tag.textContent = captions[i][0]; name.textContent = captions[i][1];
+  }
+  function play() { if (!reducedMotion) timer = setInterval(function () { show(i + 1); }, 5200); }
+  dots.forEach(function (d, idx) {
+    d.addEventListener("click", function () { clearInterval(timer); show(idx); play(); });
+  });
+  play();
+})();
+
+// Typewriter bio
+(function () {
+  var el = document.getElementById("typewriter");
+  var lines = [
+    "Đọc thấu suy nghĩ đối thủ.",
+    "Aura farming thần sầu.",
+    "Chiến Thần LQM · 11 ấn.",
+    "..."
+  ];
+  if (reducedMotion) { el.textContent = lines[0]; return; }
+  var li = 0, ci = 0, deleting = false;
+  function tick() {
+    var line = lines[li];
+    el.textContent = line.slice(0, ci);
+    var delay = deleting ? 34 : 68;
+    if (!deleting && ci === line.length) { delay = 1900; deleting = true; }
+    else if (deleting && ci === 0) { deleting = false; li = (li + 1) % lines.length; delay = 380; }
+    else ci += deleting ? -1 : 1;
+    setTimeout(tick, delay);
+  }
+  tick();
+})();
+
+// Scroll reveal + count-up
+(function () {
+  var revealEls = document.querySelectorAll(".reveal");
+  function countUp(el) {
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if (reducedMotion) { el.textContent = target; return; }
+    var start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 1100, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry, idx) {
+      if (!entry.isIntersecting) return;
+      setTimeout(function () { entry.target.classList.add("visible"); }, idx * 70);
+      entry.target.querySelectorAll(".count").forEach(countUp);
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(function (el) { io.observe(el); });
+})();
+
+// 3D tilt + spotlight tracking
+(function () {
+  if (reducedMotion || window.matchMedia("(hover: none)").matches) return;
+  document.querySelectorAll(".tilt").forEach(function (card) {
+    card.addEventListener("pointermove", function (e) {
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width;
+      var y = (e.clientY - r.top) / r.height;
+      card.style.setProperty("--mx", (x * 100) + "%");
+      card.style.setProperty("--my", (y * 100) + "%");
+      card.style.transform = "perspective(900px) rotateX(" + ((0.5 - y) * 5) + "deg) rotateY(" + ((x - 0.5) * 5) + "deg) translateY(-2px)";
+    });
+    card.addEventListener("pointerleave", function () { card.style.transform = ""; });
   });
 })();
 
-// Visual slideshow
+// Magnetic buttons
 (function () {
-  var imgs = document.querySelectorAll(".visual-img");
-  var dots = document.querySelectorAll(".visual-dots .dot");
-  if (imgs.length < 2) return;
-  var i = 0;
-  setInterval(function () {
-    imgs[i].classList.remove("active");
-    dots[i].classList.remove("active");
-    i = (i + 1) % imgs.length;
-    imgs[i].classList.add("active");
-    dots[i].classList.add("active");
-  }, 5000);
+  if (reducedMotion || window.matchMedia("(hover: none)").matches) return;
+  document.querySelectorAll(".magnetic").forEach(function (btn) {
+    btn.addEventListener("pointermove", function (e) {
+      var r = btn.getBoundingClientRect();
+      btn.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * 0.22) + "px," + ((e.clientY - r.top - r.height / 2) * 0.28) + "px)";
+    });
+    btn.addEventListener("pointerleave", function () { btn.style.transform = ""; });
+  });
 })();
 
-// Copy bank account
+// Cursor glow follows mouse
+(function () {
+  if (reducedMotion || window.matchMedia("(hover: none)").matches) return;
+  var glow = document.getElementById("cursor-glow");
+  var tx = innerWidth / 2, ty = innerHeight / 3, x = tx, y = ty;
+  addEventListener("pointermove", function (e) { tx = e.clientX; ty = e.clientY; });
+  (function loop() {
+    x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+    glow.style.left = x + "px"; glow.style.top = y + "px";
+    requestAnimationFrame(loop);
+  })();
+})();
+
+// Scroll progress bar
+(function () {
+  var bar = document.getElementById("scroll-progress");
+  addEventListener("scroll", function () {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+  }, { passive: true });
+})();
+
+// Ambient sparkles
+(function () {
+  if (reducedMotion) return;
+  var canvas = document.getElementById("sparkles");
+  var ctx = canvas.getContext("2d");
+  var particles = [];
+  function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+  resize(); addEventListener("resize", resize);
+  for (var i = 0; i < 55; i++) {
+    particles.push({
+      x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+      r: Math.random() * 1.9 + 0.5, s: Math.random() * 0.35 + 0.08,
+      drift: (Math.random() - 0.5) * 0.22, phase: Math.random() * Math.PI * 2
+    });
+  }
+  (function draw(t) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(function (p) {
+      p.y -= p.s; p.x += p.drift + Math.sin(t / 1600 + p.phase) * 0.14;
+      if (p.y < -6) { p.y = innerHeight + 6; p.x = Math.random() * innerWidth; }
+      var twinkle = 0.35 + 0.65 * Math.abs(Math.sin(t / 900 + p.phase));
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(231,84,128," + (0.5 * twinkle) + ")";
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  })(0);
+})();
+
+// Copy bank account + confetti burst
 (function () {
   var btn = document.getElementById("copy-bank-btn");
   var toast = document.getElementById("copy-toast");
+  var canvas = document.getElementById("confetti");
+  var ctx = canvas.getContext("2d");
+  function confetti() {
+    if (reducedMotion) return;
+    canvas.width = innerWidth; canvas.height = innerHeight;
+    var colors = ["#e75480", "#9b5de5", "#f6bd60", "#34c759", "#4cc9f0"];
+    var pieces = [];
+    for (var i = 0; i < 110; i++) {
+      pieces.push({
+        x: innerWidth / 2 + (Math.random() - 0.5) * 220,
+        y: innerHeight * 0.72,
+        vx: (Math.random() - 0.5) * 11, vy: -(Math.random() * 9 + 6),
+        w: Math.random() * 8 + 5, h: Math.random() * 5 + 3,
+        rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
+        color: colors[i % colors.length]
+      });
+    }
+    var start = performance.now();
+    (function frame(now) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      var alive = false;
+      pieces.forEach(function (p) {
+        p.vy += 0.32; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        if (p.y < innerHeight + 30) alive = true;
+        ctx.save();
+        ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      if (alive && now - start < 3200) requestAnimationFrame(frame);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    })(start);
+  }
   btn.addEventListener("click", function () {
     var account = document.getElementById("bank-account").textContent.trim();
     function done() {
       toast.classList.add("show");
+      confetti();
       setTimeout(function () { toast.classList.remove("show"); }, 2600);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(account).then(done).catch(done);
     } else {
       var ta = document.createElement("textarea");
-      ta.value = account;
-      document.body.appendChild(ta);
-      ta.select();
+      ta.value = account; document.body.appendChild(ta); ta.select();
       try { document.execCommand("copy"); } catch (e) {}
-      document.body.removeChild(ta);
-      done();
+      document.body.removeChild(ta); done();
     }
   });
 })();
