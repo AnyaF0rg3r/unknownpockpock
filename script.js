@@ -25,8 +25,20 @@ var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matche
   ];
   if (!imgs.length) return;
   var i = 0, timer = null;
+  var flash = document.getElementById("bg-flash");
+  var first = true;
   function show(n) {
-    imgs[i].classList.remove("active");
+    var prev = imgs[i];
+    prev.classList.remove("active");
+    if (!first) {
+      prev.classList.add("leaving");
+      setTimeout(function () { prev.classList.remove("leaving"); }, 1950);
+      if (flash) { flash.classList.remove("burst"); void flash.offsetWidth; flash.classList.add("burst"); }
+      [tag, name].forEach(function (el) {
+        el.classList.remove("caption-flip"); void el.offsetWidth; el.classList.add("caption-flip");
+      });
+    }
+    first = false;
     i = (n + imgs.length) % imgs.length;
     imgs[i].classList.add("active");
     tag.textContent = captions[i][0]; name.textContent = captions[i][1];
